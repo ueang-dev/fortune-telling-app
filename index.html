@@ -1,301 +1,485 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ดูดวงไพ่ทำนายชะตาประจำวัน ✨</title>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Prompt', sans-serif;
-        }
-        body {
-            background: linear-gradient(135deg, #1a0b2e 0%, #3b185f 50%, #160a24 100%);
-            color: #fff;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            text-align: center;
-        }
-        .container {
-            max-width: 700px;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.07);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 215, 0, 0.3);
-            border-radius: 20px;
-            padding: 30px 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-        }
-        h1 {
-            color: #ffd700;
-            font-size: 1.8rem;
-            margin-bottom: 10px;
-            text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
-        }
-        p.subtitle {
-            color: #d8c8f0;
-            margin-bottom: 25px;
-            font-size: 0.95rem;
-        }
-        .cards-container {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-bottom: 25px;
-        }
-        .card {
-            width: 130px;
-            height: 195px;
-            background: linear-gradient(145deg, #2d144d, #4c2380);
-            border: 2px solid #ffd700;
-            border-radius: 12px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            position: relative;
-            user-select: none;
-        }
-        .card:hover {
-            transform: translateY(-10px) scale(1.03);
-            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.3);
-        }
-        .card.disabled {
-            opacity: 0.4;
-            pointer-events: none;
-            transform: none;
-        }
-        .card.selected {
-            background: linear-gradient(145deg, #ffd700, #e6ac00);
-            color: #1a0b2e;
-            transform: scale(1.05);
-            box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
-        }
-        .card-icon {
-            font-size: 2.5rem;
-            margin-bottom: 8px;
-        }
-        .card-text {
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-        #result-box {
-            display: none;
-            background: rgba(0, 0, 0, 0.35);
-            border: 1px solid rgba(255, 215, 0, 0.4);
-            border-radius: 15px;
-            padding: 20px;
-            margin-top: 15px;
-            text-align: left;
-            animation: fadeIn 0.5s ease;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .result-title {
-            color: #ffd700;
-            font-size: 1.3rem;
-            font-weight: 600;
-            margin-bottom: 10px;
-            text-align: center;
-        }
-        .result-item {
-            margin-bottom: 8px;
-            line-height: 1.6;
-            font-size: 0.95rem;
-        }
-        .lucky-badge {
-            display: inline-block;
-            background: rgba(255, 215, 0, 0.2);
-            border: 1px solid #ffd700;
-            color: #ffd700;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            margin-top: 8px;
-            margin-right: 5px;
-        }
-        .reset-btn {
-            display: none;
-            margin: 20px auto 0;
-            padding: 10px 25px;
-            background: #ffd700;
-            color: #1a0b2e;
-            border: none;
-            border-radius: 25px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        .reset-btn:hover {
-            background: #ffea70;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Celestial Tarot — เปิดไพ่ตอบตรงคำถาม</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-midnight: #0b0c1e;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.28);
+    }
+    body {
+      background-color: var(--bg-midnight);
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(212, 175, 55, 0.09), transparent 40%),
+        radial-gradient(circle at 80% 25%, rgba(79, 70, 229, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(212, 175, 55, 0.06), transparent 50%);
+      color: #f3f4f6;
+      font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+      min-height: 100vh;
+    }
+    .font-serif-celestial {
+      font-family: 'Cinzel', serif;
+    }
+    .glass-card {
+      background: rgba(17, 20, 46, 0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+    }
+    .gold-border {
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+    .card-slot {
+      perspective: 1000px;
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4.4;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-slot.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    .card-back {
+      background: linear-gradient(145deg, #16193b, #0d0f26);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+    }
+    .card-front {
+      background: linear-gradient(160deg, #1b1f47, #10122b);
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      transform: rotateY(180deg);
+    }
+    @keyframes pulseShuffle {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.02) rotate(-1deg); }
+      75% { transform: scale(1.02) rotate(1deg); }
+    }
+    .shuffling {
+      animation: pulseShuffle 0.35s ease-in-out 3;
+    }
+  </style>
 </head>
-<body>
+<body class="antialiased selection:bg-amber-400/20 selection:text-amber-200">
+  <div class="max-w-4xl mx-auto px-4 py-8 sm:py-12">
+    <!-- Header -->
+    <header class="text-center mb-8">
+      <p class="font-serif-celestial tracking-[0.25em] text-xs sm:text-sm text-amber-300/80 uppercase mb-2">
+        Major Arcana • Direct Answer Spread
+      </p>
+      <h1 class="text-2xl sm:text-4xl font-semibold text-amber-100 tracking-wide">
+        เปิดไพ่ทาโรต์ตอบตรงคำถาม
+      </h1>
+      <p class="text-sm text-slate-300/85 mt-2 max-w-xl mx-auto">
+        หยิบไพ่ 3 ใบเพื่อตอบคำถามที่คุณสงสัยโดยตรง ไม่ยึดติดกรอบเวลาอดีต-ปัจจุบัน-อนาคต และถามคำถามต่อได้ทันที
+      </p>
+    </header>
 
-    <div class="container">
-        <h1>🔮 ดูดวงไพ่ชะตาประจำวัน</h1>
-        <p class="subtitle">ตั้งจิตให้นิ่ง อธิษฐานในใจ แล้วเลือกไพ่ 1 ใบที่คุณรู้สึกดึงดูดที่สุด</p>
+    <!-- Question & Category Input -->
+    <section class="glass-card rounded-2xl p-5 sm:p-6 mb-6 shadow-xl">
+      <div class="flex flex-wrap gap-2 mb-4" id="categoryButtons">
+        <button type="button" data-cat="ทั่วไป" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm border border-amber-400/60 bg-amber-400/20 text-amber-200 font-medium transition">ทั่วไป</button>
+        <button type="button" data-cat="ความรัก" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm border border-slate-600/70 bg-slate-900/50 text-slate-300 hover:border-amber-400/40 transition">ความรัก</button>
+        <button type="button" data-cat="การงาน" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm border border-slate-600/70 bg-slate-900/50 text-slate-300 hover:border-amber-400/40 transition">การงาน</button>
+        <button type="button" data-cat="การเงิน" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm border border-slate-600/70 bg-slate-900/50 text-slate-300 hover:border-amber-400/40 transition">การเงิน</button>
+        <button type="button" data-cat="การตัดสินใจ" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm border border-slate-600/70 bg-slate-900/50 text-slate-300 hover:border-amber-400/40 transition">การตัดสินใจ</button>
+      </div>
 
-        <div class="cards-container" id="cards">
-            <div class="card" onclick="pickCard(0)">
-                <div class="card-icon">🌙</div>
-                <div class="card-text">ไพ่ใบที่ 1</div>
+      <label for="questionInput" class="block text-sm font-medium text-amber-200 mb-2">
+        คำถามที่อยากได้คำตอบตรงๆ
+      </label>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input
+          id="questionInput"
+          type="text"
+          maxlength="300"
+          placeholder="เช่น ตอนนี้เขาคิดยังไงกับฉันอยู่ / ควรรับข้อเสนอนี้ไหม / อะไรคือจุดติดขัดของเรื่องนี้"
+          class="flex-1 rounded-xl bg-slate-950/75 border border-amber-400/30 px-4 py-3 text-sm sm:text-base text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+        />
+        <button
+          id="shuffleBtn"
+          type="button"
+          class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm sm:text-base transition cursor-pointer shrink-0"
+        >
+          สับไพ่
+        </button>
+      </div>
+      <p id="pickStatus" class="text-xs text-amber-200/80 mt-3">
+        กดเลือกไพ่ให้ครบ 3 ใบจากกองด้านล่าง (เลือกแล้ว 0/3 ใบ)
+      </p>
+    </section>
+
+    <!-- 3 Drawn Card Slots -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 mb-7" id="selectedSlots">
+      <div class="card-slot" data-slot="0">
+        <div class="card-inner">
+          <div class="card-face card-back flex flex-col items-center justify-center p-4 text-center">
+            <span class="font-serif-celestial text-xs tracking-widest text-amber-300/70 mb-2">CARD 01</span>
+            <span class="text-sm font-medium text-amber-100">ไพ่ใบที่ 1</span>
+            <span class="text-xs text-slate-400 mt-1">รอการเปิดไพ่</span>
+          </div>
+          <div class="card-face card-front flex flex-col items-center justify-between p-4 text-center">
+            <span class="text-xs text-amber-300/90 font-medium">ไพ่ใบที่ 1</span>
+            <div>
+              <div class="text-3xl mb-2 slot-symbol">✦</div>
+              <div class="font-serif-celestial text-xs text-amber-300/80 slot-numeral"></div>
+              <div class="text-base font-semibold text-amber-100 mt-0.5 slot-name-th"></div>
+              <div class="font-serif-celestial text-[11px] text-slate-300 slot-name-en"></div>
             </div>
-            <div class="card" onclick="pickCard(1)">
-                <div class="card-icon">✨</div>
-                <div class="card-text">ไพ่ใบที่ 2</div>
-            </div>
-            <div class="card" onclick="pickCard(2)">
-                <div class="card-icon">☀️</div>
-                <div class="card-text">ไพ่ใบที่ 3</div>
-            </div>
+            <p class="text-[11px] text-amber-200/80 line-clamp-2 slot-keywords"></p>
+          </div>
         </div>
+      </div>
 
-        <div id="result-box">
-            <div class="result-title" id="res-name"></div>
-            <div class="result-item"><strong>ภาพรวม:</strong> <span id="res-general"></span></div>
-            <div class="result-item"><strong>การงาน / การเงิน:</strong> <span id="res-work"></span></div>
-            <div class="result-item"><strong>ความรัก:</strong> <span id="res-love"></span></div>
-            <div style="text-align: center; margin-top: 12px;">
-                <span class="lucky-badge" id="res-color"></span>
-                <span class="lucky-badge" id="res-number"></span>
+      <div class="card-slot" data-slot="1">
+        <div class="card-inner">
+          <div class="card-face card-back flex flex-col items-center justify-center p-4 text-center">
+            <span class="font-serif-celestial text-xs tracking-widest text-amber-300/70 mb-2">CARD 02</span>
+            <span class="text-sm font-medium text-amber-100">ไพ่ใบที่ 2</span>
+            <span class="text-xs text-slate-400 mt-1">รอการเปิดไพ่</span>
+          </div>
+          <div class="card-face card-front flex flex-col items-center justify-between p-4 text-center">
+            <span class="text-xs text-amber-300/90 font-medium">ไพ่ใบที่ 2</span>
+            <div>
+              <div class="text-3xl mb-2 slot-symbol">✦</div>
+              <div class="font-serif-celestial text-xs text-amber-300/80 slot-numeral"></div>
+              <div class="text-base font-semibold text-amber-100 mt-0.5 slot-name-th"></div>
+              <div class="font-serif-celestial text-[11px] text-slate-300 slot-name-en"></div>
             </div>
+            <p class="text-[11px] text-amber-200/80 line-clamp-2 slot-keywords"></p>
+          </div>
         </div>
+      </div>
 
-        <button class="reset-btn" id="reset-btn" onclick="resetGame()">🔄 สุ่มไพ่ใหม่อีกครั้ง</button>
-    </div>
+      <div class="card-slot" data-slot="2">
+        <div class="card-inner">
+          <div class="card-face card-back flex flex-col items-center justify-center p-4 text-center">
+            <span class="font-serif-celestial text-xs tracking-widest text-amber-300/70 mb-2">CARD 03</span>
+            <span class="text-sm font-medium text-amber-100">ไพ่ใบที่ 3</span>
+            <span class="text-xs text-slate-400 mt-1">รอการเปิดไพ่</span>
+          </div>
+          <div class="card-face card-front flex flex-col items-center justify-between p-4 text-center">
+            <span class="text-xs text-amber-300/90 font-medium">ไพ่ใบที่ 3</span>
+            <div>
+              <div class="text-3xl mb-2 slot-symbol">✦</div>
+              <div class="font-serif-celestial text-xs text-amber-300/80 slot-numeral"></div>
+              <div class="text-base font-semibold text-amber-100 mt-0.5 slot-name-th"></div>
+              <div class="font-serif-celestial text-[11px] text-slate-300 slot-name-en"></div>
+            </div>
+            <p class="text-[11px] text-amber-200/80 line-clamp-2 slot-keywords"></p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <script>
-        const fortunes = [
-            {
-                name: "☀️ The Sun (ไพ่พระอาทิตย์)",
-                general: "วันนี้เป็นวันที่สดใสและเต็มไปด้วยพลังบวก อุปสรรคต่างๆ จะคลี่คลายไปในทางที่ดี มีโอกาสได้รับข่าวดีที่ไม่คาดคิด",
-                work: "งานราบรื่น มีผู้ใหญ่คอยสนับสนุน การเงินมีเกณฑ์ได้รับโชคลาภหรือรายรับพิเศษ",
-                love: "คนโสดมีเกณฑ์พบรักที่สดใส คนมีคู่ความสัมพันธ์อบอุ่น เข้าใจกันมากขึ้น",
-                color: "สีมงคล: สีเหลือง, สีส้ม",
-                number: "เลขนำโชค: 1, 9"
-            },
-            {
-                name: "⭐ The Star (ไพ่ดวงดาว)",
-                general: "ความหวังและแรงบันดาลใจกำลังกลับมาหาคุณ เหมาะกับการเริ่มต้นสิ่งใหม่ๆ หรือวางแผนอนาคต",
-                work: "ไอเดียสร้างสรรค์จะนำพาความสำเร็จมาให้ การเงินหมุนเวียนดีขึ้นเรื่อยๆ",
-                love: "ความรักค่อยๆ พัฒนาอย่างใจเย็น มีความสบายใจเมื่อได้พูดคุยกัน",
-                color: "สีมงคล: สีฟ้า, สีขาว",
-                number: "เลขนำโชค: 7, 17"
-            },
-            {
-                name: "👑 The Empress (ไพ่จักรพรรดินี)",
-                general: "เป็นวันแห่งความอุดมสมบูรณ์และความสุขสบาย จิตใจสงบและมีเสน่ห์ดึงดูดสิ่งดีๆ เข้ามาในชีวิต",
-                work: "โปรเจกต์ที่ทำอยู่จะออกดอกออกผล การเงินมั่งคั่ง มีกินมีใช้ไม่ขาดมือ",
-                love: "คนรักเอาใจใส่ดูแลเป็นอย่างดี คนโสดจะมีคนเข้ามาชื่นชมในเสน่ห์ของคุณ",
-                color: "สีมงคล: สีเขียว, สีชมพู",
-                number: "เลขนำโชค: 3, 6"
-            },
-            {
-                name: "🪄 The Magician (ไพ่ผู้วิเศษ)",
-                general: "คุณมีศักยภาพและความสามารถครบถ้วนในการจัดการทุกเรื่องวันนี้ แค่ลงมือทำก็สำเร็จได้ไม่ยาก",
-                work: "เหมาะกับการเจรจาต่อรอง ปิดดีล หรือนำเสนองานใหม่ๆ การเงินคล่องตัวจากความสามารถตัวเอง",
-                love: "มีเสน่ห์ในการพูดจา ทำให้คนรอบข้างประทับใจ คนมีคู่ควรหาเวลาคุยเรื่องอนาคตร่วมกัน",
-                color: "สีมงคล: สีแดง, สีม่วง",
-                number: "เลขนำโชค: 1, 5"
-            },
-            {
-                name: "🎡 Wheel of Fortune (กงล้อแห่งโชคชะตา)",
-                general: "การเปลี่ยนแปลงครั้งสำคัญกำลังจะเกิดขึ้น และเป็นการเปลี่ยนไปในทิศทางที่ดีขึ้น โชคชะตากำลังเข้าข้างคุณ",
-                work: "อาจได้รับโอกาสใหม่ๆ แบบกะทันหัน การเงินมีลุ้นโชคลาภแบบฟลุกๆ",
-                love: "คนโสดอาจได้พบคนถูกใจโดยบังเอิญ คนมีคู่จะได้เดินทางหรือทำกิจกรรมใหม่ๆ ร่วมกัน",
-                color: "สีมงคล: สีทอง, สีน้ำเงิน",
-                number: "เลขนำโชค: 8, 10"
-            },
-            {
-                name: "🌿 The Hermit (ไพ่ฤๅษี)",
-                general: "วันนี้ควรให้เวลากับตัวเองในการทบทวนความคิด พักผ่อนจากความวุ่นวาย แล้วคำตอบที่ตามหาจะปรากฏขึ้น",
-                work: "เหมาะกับการทำงานที่ต้องใช้สมาธิหรืองานเบื้องหลัง การเงินควรวางแผนให้รอบคอบ อย่าเพิ่งรีบลงทุน",
-                love: "ความรักอาจดูนิ่งๆ เรียบง่าย แต่ยังมั่นคง คนโสดยังรักอิสระและมีความสุขกับตัวเอง",
-                color: "สีมงคล: สีเทา, สีน้ำตาล",
-                number: "เลขนำโชค: 4, 9"
-            },
-            {
-                name: "💖 The Lovers (ไพ่คู่รัก)",
-                general: "เป็นวันที่ต้องใช้หัวใจและเหตุผลควบคู่กัน อาจมีทางเลือกเข้ามาให้ตัดสินใจ จงเลือกสิ่งที่ตรงกับใจที่สุด",
-                work: "การทำงานเป็นทีมหรือร่วมมือกับพาร์ทเนอร์จะประสบความสำเร็จดีมาก การเงินสมดุล",
-                love: "ความรักโดดเด่นมาก! มีโอกาสพัฒนาความสัมพันธ์หรือได้รับความรู้สึกดีๆ อย่างชัดเจน",
-                color: "สีมงคล: สีชมพู, สีแดงอ่อน",
-                number: "เลขนำโชค: 2, 6"
-            },
-            {
-                name: "🦁 Strength (ไพ่พลังใจ)",
-                general: "ความเข้มแข็งและความใจเย็นของคุณจะช่วยให้ผ่านทุกสถานการณ์ไปได้ อย่ากังวลกับปัญหาเล็กน้อย",
-                work: "งานอาจท้าทายแต่คุณรับมือได้อยู่หมัด ผู้ร่วมงานให้ความไว้วางใจ การเงินมั่นคงดี",
-                love: "ความเข้าใจและการให้อภัยจะทำให้ความสัมพันธ์แข็งแกร่งขึ้น",
-                color: "สีมงคล: สีส้ม, สีครีม",
-                number: "เลขนำโชค: 8, 11"
-            }
-        ];
+    <!-- Face-Down Deck to Pick From -->
+    <section class="glass-card rounded-2xl p-5 mb-7" id="deckSection">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-medium text-amber-200">กองไพ่ Major Arcana (คลิกเลือก 3 ใบ)</h2>
+        <span class="text-xs text-slate-400">22 ใบ</span>
+      </div>
+      <div id="deckGrid" class="grid grid-cols-6 sm:grid-cols-11 gap-2"></div>
+    </section>
 
-        function pickCard(index) {
-            const cards = document.querySelectorAll('.card');
-            
-            // ป้องกันการกดซ้ำ
-            if (cards[index].classList.contains('selected') || cards[index].classList.contains('disabled')) {
-                return;
-            }
+    <!-- Reading Output -->
+    <section id="readingSection" class="hidden glass-card rounded-2xl p-6 mb-6 shadow-xl">
+      <div class="flex items-center justify-between border-b border-amber-400/20 pb-3 mb-4">
+        <div>
+          <span class="text-xs text-amber-300/80" id="readingMeta"></span>
+          <h2 class="text-lg sm:text-xl font-semibold text-amber-100 mt-0.5" id="readingQuestionTitle"></h2>
+        </div>
+      </div>
 
-            // สุ่มคำทำนาย
-            const randomIndex = Math.floor(Math.random() * fortunes.length);
-            const fortune = fortunes[randomIndex];
+      <div id="loadingBox" class="hidden py-8 text-center">
+        <div class="inline-block w-7 h-7 border-2 border-amber-300 border-t-transparent rounded-full animate-spin mb-3"></div>
+        <p class="text-sm text-amber-200/90">กำลังอ่านไพ่เพื่อตอบคำถามของคุณโดยตรง...</p>
+      </div>
 
-            // อัปเดตสถานะไพ่
-            cards.forEach((card, i) => {
-                if (i === index) {
-                    card.classList.add('selected');
-                    card.querySelector('.card-icon').textContent = '🔮';
-                    card.querySelector('.card-text').textContent = 'เปิดไพ่แล้ว!';
-                } else {
-                    card.classList.add('disabled');
-                }
-            });
+      <div id="errorBox" class="hidden rounded-xl bg-rose-950/60 border border-rose-500/40 p-4 text-sm text-rose-200"></div>
 
-            // แสดงผลคำทำนาย
-            document.getElementById('res-name').textContent = fortune.name;
-            document.getElementById('res-general').textContent = fortune.general;
-            document.getElementById('res-work').textContent = fortune.work;
-            document.getElementById('res-love').textContent = fortune.love;
-            document.getElementById('res-color').textContent = fortune.color;
-            document.getElementById('res-number').textContent = fortune.number;
+      <div id="readingContent" class="space-y-3 text-sm sm:text-base leading-relaxed text-slate-100 whitespace-pre-line"></div>
 
-            document.getElementById('result-box').style.display = 'block';
-            document.getElementById('reset-btn').style.display = 'inline-block';
+      <!-- Follow-Up Question Box -->
+      <div id="followUpBox" class="hidden mt-6 pt-5 border-t border-amber-400/20">
+        <label for="followUpInput" class="block text-sm font-medium text-amber-200 mb-2">
+          ถามคำถามต่อ / สับไพ่รอบใหม่
+        </label>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input
+            id="followUpInput"
+            type="text"
+            maxlength="300"
+            placeholder="พิมพ์คำถามถัดไปที่อยากรู้..."
+            class="flex-1 rounded-xl bg-slate-950/75 border border-amber-400/30 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+          />
+          <button
+            id="followUpShuffleBtn"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm transition cursor-pointer shrink-0"
+          >
+            สับไพ่เพิ่มเพื่อถามต่อ
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Session History -->
+    <section id="historySection" class="hidden glass-card rounded-2xl p-5">
+      <h3 class="text-sm font-medium text-amber-200 mb-3">ประวัติคำถามในรอบนี้</h3>
+      <div id="historyList" class="space-y-3"></div>
+    </section>
+  </div>
+
+  <script>
+    const MAJOR_ARCANA = [
+      { numeral: "0", nameEn: "The Fool", nameTh: "ผู้เริ่มต้น", symbol: "☀", keywords: "เริ่มต้นใหม่, อิสระ, ก้าวแรก" },
+      { numeral: "I", nameEn: "The Magician", nameTh: "นักมายากล", symbol: "∞", keywords: "ลงมือทำ, ทักษะ, เปลี่ยนไอเดียเป็นจริง" },
+      { numeral: "II", nameEn: "The High Priestess", nameTh: "นักบวชหญิง", symbol: "☽", keywords: "สัญชาตญาณ, ความลับ, รอจังหวะ" },
+      { numeral: "III", nameEn: "The Empress", nameTh: "จักรพรรดินี", symbol: "❀", keywords: "อุดมสมบูรณ์, ดูแลเอาใจใส่, เติบโต" },
+      { numeral: "IV", nameEn: "The Emperor", nameTh: "จักรพรรดิ", symbol: "♔", keywords: "โครงสร้าง, ความมั่นคง, วินัย" },
+      { numeral: "V", nameEn: "The Hierophant", nameTh: "พระสังฆราช", symbol: "☧", keywords: "คำแนะนำ, หลักการ, ระบบที่ยอมรับได้" },
+      { numeral: "VI", nameEn: "The Lovers", nameTh: "คู่รัก", symbol: "✦", keywords: "การเลือก, ความสอดคล้อง, ความสัมพันธ์" },
+      { numeral: "VII", nameEn: "The Chariot", nameTh: "รถศึก", symbol: "➔", keywords: "มุ่งหน้า, ควบคุมทิศทาง, ชนะอุปสรรค" },
+      { numeral: "VIII", nameEn: "Strength", nameTh: "พละกำลังภายใน", symbol: "🦁", keywords: "ความอดทน, ความนุ่มนวลที่แข็งแกร่ง, ใจเย็น" },
+      { numeral: "IX", nameEn: "The Hermit", nameTh: "ฤาษี", symbol: " lantern", keywords: "ทบทวนลำพัง, ค้นหาคำตอบข้างใน, เว้นระยะ" },
+      { numeral: "X", nameEn: "Wheel of Fortune", nameTh: "กงล้อโชคชะตา", symbol: "☸", keywords: "จุดเปลี่ยน, จังหวะหมุนเวียน, โอกาส" },
+      { numeral: "XI", nameEn: "Justice", nameTh: "ความยุติธรรม", symbol: "⚖", keywords: "เหตุและผล, ความรับผิดชอบ, ชัดเจนตรงไปตรงมา" },
+      { numeral: "XII", nameEn: "The Hanged Man", nameTh: "คนกลับหัว", symbol: "⚓", keywords: "มองมุมใหม่, หยุดนิ่งชั่วคราว, ยอมรับเงื่อนไข" },
+      { numeral: "XIII", nameEn: "Death", nameTh: "การเปลี่ยนแปลงครั้งใหญ่", symbol: "☾", keywords: "จบเพื่อเริ่มใหม่, ตัดสิ่งที่ไม่ใช่, เปลี่ยนผ่าน" },
+      { numeral: "XIV", nameEn: "Temperance", nameTh: "ความสมดุล", symbol: "◈", keywords: "ผสมผสานพอดี, ไม่สุดโต่ง, ปรับจูน" },
+      { numeral: "XV", nameEn: "The Devil", nameTh: "พันธนาการ", symbol: "⛓", keywords: "สิ่งยั่วยุ, ความยึดติด, เงื่อนไขที่ผูกมัด" },
+      { numeral: "XVI", nameEn: "The Tower", nameTh: "หอคอย", symbol: "⚡", keywords: "พลิกผันฉับพลัน, เปิดเผยความจริง, รื้อโครงสร้าง" },
+      { numeral: "XVII", nameEn: "The Star", nameTh: "ดวงดาว", symbol: "★", keywords: "ความหวัง, ความชัดเจน, ฟื้นฟูใจ" },
+      { numeral: "XVIII", nameEn: "The Moon", nameTh: "พระจันทร์", symbol: "☾", keywords: "ความคลุมเครือ, อารมณ์ซ่อนเร้น, สิ่งที่ยังไม่ชัด" },
+      { numeral: "XIX", nameEn: "The Sun", nameTh: "พระอาทิตย์", symbol: "☀", keywords: "กระจ่างชัด, สำเร็จ, พลังบวก" },
+      { numeral: "XX", nameEn: "Judgement", nameTh: "การตื่นรู้", symbol: "✺", keywords: "ตระหนักรู้, ตัดสินใจครั้งสำคัญ, เรียกคืนพลัง" },
+      { numeral: "XXI", nameEn: "The World", nameTh: "ความสมบูรณ์", symbol: "◯", keywords: "ครบรอบ, ปิดจ็อบสมบูรณ์, ภาพรวมที่ลงตัว" }
+    ];
+
+    let selectedCategory = "ทั่วไป";
+    let shuffledDeck = [];
+    let pickedIndices = [];
+    let isRequesting = false;
+    const sessionHistory = [];
+
+    const questionInput = document.getElementById("questionInput");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const pickStatus = document.getElementById("pickStatus");
+    const deckGrid = document.getElementById("deckGrid");
+    const deckSection = document.getElementById("deckSection");
+    const slotEls = Array.from(document.querySelectorAll(".card-slot"));
+
+    const readingSection = document.getElementById("readingSection");
+    const readingMeta = document.getElementById("readingMeta");
+    const readingQuestionTitle = document.getElementById("readingQuestionTitle");
+    const loadingBox = document.getElementById("loadingBox");
+    const errorBox = document.getElementById("errorBox");
+    const readingContent = document.getElementById("readingContent");
+    const followUpBox = document.getElementById("followUpBox");
+    const followUpInput = document.getElementById("followUpInput");
+    const followUpShuffleBtn = document.getElementById("followUpShuffleBtn");
+
+    const historySection = document.getElementById("historySection");
+    const historyList = document.getElementById("historyList");
+
+    function createShuffledDeck() {
+      const copy = [...MAJOR_ARCANA];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function resetSlots() {
+      pickedIndices = [];
+      slotEls.forEach((slot, idx) => {
+        slot.classList.remove("flipped");
+        slot.querySelector(".slot-numeral").textContent = "";
+        slot.querySelector(".slot-name-th").textContent = "";
+        slot.querySelector(".slot-name-en").textContent = "";
+        slot.querySelector(".slot-keywords").textContent = "";
+        slot.querySelector(".card-back span:nth-child(3)").textContent = "รอการเปิดไพ่";
+        slot.querySelector(".card-back span:nth-child(2)").textContent = `ไพ่ใบที่ ${idx + 1}`;
+      });
+      pickStatus.textContent = "กดเลือกไพ่ให้ครบ 3 ใบจากกองด้านล่าง (เลือกแล้ว 0/3 ใบ)";
+    }
+
+    function renderDeckGrid() {
+      deckGrid.innerHTML = "";
+      shuffledDeck.forEach((card, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const alreadyPicked = pickedIndices.includes(index);
+        btn.disabled = alreadyPicked || pickedIndices.length >= 3 || isRequesting;
+        btn.className =
+          "aspect-[2/3] rounded-lg border flex items-center justify-center text-xs font-serif-celestial transition " +
+          (alreadyPicked
+            ? "bg-amber-400/20 border-amber-300 text-amber-200 opacity-40 cursor-not-allowed"
+            : "bg-gradient-to-b from-indigo-950 to-slate-950 border-amber-400/40 text-amber-300/80 hover:border-amber-300 hover:-translate-y-0.5 cursor-pointer");
+        btn.textContent = "✦";
+        btn.title = "คลิกเพื่อหยิบไพ่";
+        btn.addEventListener("click", () => handlePickCard(index));
+        deckGrid.appendChild(btn);
+      });
+    }
+
+    function shuffleDeck(animate = true) {
+      if (isRequesting) return;
+      shuffledDeck = createShuffledDeck();
+      resetSlots();
+      followUpBox.classList.add("hidden");
+      if (animate) {
+        deckSection.classList.remove("shuffling");
+        void deckSection.offsetWidth;
+        deckSection.classList.add("shuffling");
+      }
+      renderDeckGrid();
+    }
+
+    function handlePickCard(deckIndex) {
+      if (isRequesting || pickedIndices.length >= 3 || pickedIndices.includes(deckIndex)) return;
+
+      const slotIndex = pickedIndices.length;
+      pickedIndices.push(deckIndex);
+      const card = shuffledDeck[deckIndex];
+      const slotEl = slotEls[slotIndex];
+
+      slotEl.querySelector(".slot-symbol").textContent = card.symbol.trim();
+      slotEl.querySelector(".slot-numeral").textContent = card.numeral;
+      slotEl.querySelector(".slot-name-th").textContent = card.nameTh;
+      slotEl.querySelector(".slot-name-en").textContent = card.nameEn;
+      slotEl.querySelector(".slot-keywords").textContent = card.keywords;
+
+      requestAnimationFrame(() => {
+        slotEl.classList.add("flipped");
+      });
+
+      pickStatus.textContent = `กดเลือกไพ่ให้ครบ 3 ใบจากกองด้านล่าง (เลือกแล้ว ${pickedIndices.length}/3 ใบ)`;
+      renderDeckGrid();
+
+      if (pickedIndices.length === 3) {
+        const chosenCards = pickedIndices.map((idx) => shuffledDeck[idx]);
+        fetchReading(chosenCards);
+      }
+    }
+
+    async function fetchReading(chosenCards) {
+      isRequesting = true;
+      renderDeckGrid();
+
+      const activeQuestion = (questionInput.value || "").trim() || "ขอคำตอบตรงประเด็นสำหรับเรื่องที่กำลังสงสัยอยู่ตอนนี้";
+
+      readingSection.classList.remove("hidden");
+      readingMeta.textContent = `หมวด: ${selectedCategory} • ไพ่ 3 ใบ: ${chosenCards.map((c) => c.nameTh).join(", ")}`;
+      readingQuestionTitle.textContent = `คำถาม: ${activeQuestion}`;
+      loadingBox.classList.remove("hidden");
+      errorBox.classList.add("hidden");
+      readingContent.textContent = "";
+      followUpBox.classList.add("hidden");
+
+      try {
+        const res = await fetch("/api/tarot", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            category: selectedCategory,
+            question: activeQuestion,
+            cards: chosenCards,
+            history: sessionHistory
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || "เกิดข้อผิดพลาดในการทำนาย");
         }
 
-        function resetGame() {
-            const cards = document.querySelectorAll('.card');
-            const icons = ['🌙', '✨', '☀️'];
-            
-            cards.forEach((card, i) => {
-                card.classList.remove('selected', 'disabled');
-                card.querySelector('.card-icon').textContent = icons[i];
-                card.querySelector('.card-text').textContent = `ไพ่ใบที่ ${i + 1}`;
-            });
+        readingContent.textContent = data.reading;
+        followUpBox.classList.remove("hidden");
+        followUpInput.value = "";
+        followUpInput.focus();
 
-            document.getElementById('result-box').style.display = 'none';
-            document.getElementById('reset-btn').style.display = 'none';
-        }
-    </script>
+        sessionHistory.unshift({
+          category: selectedCategory,
+          question: activeQuestion,
+          cards: chosenCards.map((c) => c.nameTh).join(" • "),
+          summary: data.reading.slice(0, 220).replace(/\s+/g, " ")
+        });
+        renderHistory();
+      } catch (err) {
+        errorBox.textContent = `ไม่สามารถทำนายได้: ${err.message}`;
+        errorBox.classList.remove("hidden");
+      } finally {
+        loadingBox.classList.add("hidden");
+        isRequesting = false;
+        renderDeckGrid();
+      }
+    }
 
+    function renderHistory() {
+      if (sessionHistory.length === 0) {
+        historySection.classList.add("hidden");
+        return;
+      }
+      historySection.classList.remove("hidden");
+      historyList.innerHTML = sessionHistory
+        .map(
+          (item) => `
+          <div class="rounded-xl bg-slate-950/60 border border-amber-400/15 p-3.5">
+            <div class="text-xs text-amber-300/80">${item.category} • ${item.cards}</div>
+            <div class="text-sm font-medium text-white mt-0.5">${item.question}</div>
+            <p class="text-xs text-slate-300/80 mt-1.5 line-clamp-2">${item.summary}</p>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    document.querySelectorAll(".cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedCategory = btn.dataset.cat;
+        document.querySelectorAll(".cat-btn").forEach((b) => {
+          const active = b.dataset.cat === selectedCategory;
+          b.className =
+            "cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm border transition " +
+            (active
+              ? "border-amber-400/60 bg-amber-400/20 text-amber-200 font-medium"
+              : "border-slate-600/70 bg-slate-900/50 text-slate-300 hover:border-amber-400/40");
+        });
+      });
+    });
+
+    shuffleBtn.addEventListener("click", () => shuffleDeck(true));
+
+    followUpShuffleBtn.addEventListener("click", () => {
+      const nextQ = followUpInput.value.trim();
+      if (nextQ) {
+        questionInput.value = nextQ;
+      } else {
+        questionInput.value = "";
+        questionInput.focus();
+      }
+      shuffleDeck(true);
+      questionInput.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    // Initialize on load
+    shuffleDeck(false);
+  </script>
 </body>
 </html>
