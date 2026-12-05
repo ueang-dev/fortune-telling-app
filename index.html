@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ดูดวงไพ่ทำนายชะตาประจำวัน ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #1a0b2e 0%, #3b185f 50%, #160a24 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            padding: 30px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        h1 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+        }
+        p.subtitle {
+            color: #d8c8f0;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+        .cards-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+        .card {
+            width: 130px;
+            height: 195px;
+            background: linear-gradient(145deg, #2d144d, #4c2380);
+            border: 2px solid #ffd700;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            user-select: none;
+        }
+        .card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.3);
+        }
+        .card.disabled {
+            opacity: 0.4;
+            pointer-events: none;
+            transform: none;
+        }
+        .card.selected {
+            background: linear-gradient(145deg, #ffd700, #e6ac00);
+            color: #1a0b2e;
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+        }
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+        .card-text {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        #result-box {
+            display: none;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 15px;
+            text-align: left;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .result-title {
+            color: #ffd700;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .result-item {
+            margin-bottom: 8px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        .lucky-badge {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.2);
+            border: 1px solid #ffd700;
+            color: #ffd700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            margin-right: 5px;
+        }
+        .reset-btn {
+            display: none;
+            margin: 20px auto 0;
+            padding: 10px 25px;
+            background: #ffd700;
+            color: #1a0b2e;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .reset-btn:hover {
+            background: #ffea70;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🔮 ดูดวงไพ่ชะตาประจำวัน</h1>
+        <p class="subtitle">ตั้งจิตให้นิ่ง อธิษฐานในใจ แล้วเลือกไพ่ 1 ใบที่คุณรู้สึกดึงดูดที่สุด</p>
+
+        <div class="cards-container" id="cards">
+            <div class="card" onclick="pickCard(0)">
+                <div class="card-icon">🌙</div>
+                <div class="card-text">ไพ่ใบที่ 1</div>
+            </div>
+            <div class="card" onclick="pickCard(1)">
+                <div class="card-icon">✨</div>
+                <div class="card-text">ไพ่ใบที่ 2</div>
+            </div>
+            <div class="card" onclick="pickCard(2)">
+                <div class="card-icon">☀️</div>
+                <div class="card-text">ไพ่ใบที่ 3</div>
+            </div>
+        </div>
+
+        <div id="result-box">
+            <div class="result-title" id="res-name"></div>
+            <div class="result-item"><strong>ภาพรวม:</strong> <span id="res-general"></span></div>
+            <div class="result-item"><strong>การงาน / การเงิน:</strong> <span id="res-work"></span></div>
+            <div class="result-item"><strong>ความรัก:</strong> <span id="res-love"></span></div>
+            <div style="text-align: center; margin-top: 12px;">
+                <span class="lucky-badge" id="res-color"></span>
+                <span class="lucky-badge" id="res-number"></span>
+            </div>
+        </div>
+
+        <button class="reset-btn" id="reset-btn" onclick="resetGame()">🔄 สุ่มไพ่ใหม่อีกครั้ง</button>
+    </div>
+
+    <script>
+        const fortunes = [
+            {
+                name: "☀️ The Sun (ไพ่พระอาทิตย์)",
+                general: "วันนี้เป็นวันที่สดใสและเต็มไปด้วยพลังบวก อุปสรรคต่างๆ จะคลี่คลายไปในทางที่ดี มีโอกาสได้รับข่าวดีที่ไม่คาดคิด",
+                work: "งานราบรื่น มีผู้ใหญ่คอยสนับสนุน การเงินมีเกณฑ์ได้รับโชคลาภหรือรายรับพิเศษ",
+                love: "คนโสดมีเกณฑ์พบรักที่สดใส คนมีคู่ความสัมพันธ์อบอุ่น เข้าใจกันมากขึ้น",
+                color: "สีมงคล: สีเหลือง, สีส้ม",
+                number: "เลขนำโชค: 1, 9"
+            },
+            {
+                name: "⭐ The Star (ไพ่ดวงดาว)",
+                general: "ความหวังและแรงบันดาลใจกำลังกลับมาหาคุณ เหมาะกับการเริ่มต้นสิ่งใหม่ๆ หรือวางแผนอนาคต",
+                work: "ไอเดียสร้างสรรค์จะนำพาความสำเร็จมาให้ การเงินหมุนเวียนดีขึ้นเรื่อยๆ",
+                love: "ความรักค่อยๆ พัฒนาอย่างใจเย็น มีความสบายใจเมื่อได้พูดคุยกัน",
+                color: "สีมงคล: สีฟ้า, สีขาว",
+                number: "เลขนำโชค: 7, 17"
+            },
+            {
+                name: "👑 The Empress (ไพ่จักรพรรดินี)",
+                general: "เป็นวันแห่งความอุดมสมบูรณ์และความสุขสบาย จิตใจสงบและมีเสน่ห์ดึงดูดสิ่งดีๆ เข้ามาในชีวิต",
+                work: "โปรเจกต์ที่ทำอยู่จะออกดอกออกผล การเงินมั่งคั่ง มีกินมีใช้ไม่ขาดมือ",
+                love: "คนรักเอาใจใส่ดูแลเป็นอย่างดี คนโสดจะมีคนเข้ามาชื่นชมในเสน่ห์ของคุณ",
+                color: "สีมงคล: สีเขียว, สีชมพู",
+                number: "เลขนำโชค: 3, 6"
+            },
+            {
+                name: "🪄 The Magician (ไพ่ผู้วิเศษ)",
+                general: "คุณมีศักยภาพและความสามารถครบถ้วนในการจัดการทุกเรื่องวันนี้ แค่ลงมือทำก็สำเร็จได้ไม่ยาก",
+                work: "เหมาะกับการเจรจาต่อรอง ปิดดีล หรือนำเสนองานใหม่ๆ การเงินคล่องตัวจากความสามารถตัวเอง",
+                love: "มีเสน่ห์ในการพูดจา ทำให้คนรอบข้างประทับใจ คนมีคู่ควรหาเวลาคุยเรื่องอนาคตร่วมกัน",
+                color: "สีมงคล: สีแดง, สีม่วง",
+                number: "เลขนำโชค: 1, 5"
+            },
+            {
+                name: "🎡 Wheel of Fortune (กงล้อแห่งโชคชะตา)",
+                general: "การเปลี่ยนแปลงครั้งสำคัญกำลังจะเกิดขึ้น และเป็นการเปลี่ยนไปในทิศทางที่ดีขึ้น โชคชะตากำลังเข้าข้างคุณ",
+                work: "อาจได้รับโอกาสใหม่ๆ แบบกะทันหัน การเงินมีลุ้นโชคลาภแบบฟลุกๆ",
+                love: "คนโสดอาจได้พบคนถูกใจโดยบังเอิญ คนมีคู่จะได้เดินทางหรือทำกิจกรรมใหม่ๆ ร่วมกัน",
+                color: "สีมงคล: สีทอง, สีน้ำเงิน",
+                number: "เลขนำโชค: 8, 10"
+            },
+            {
+                name: "🌿 The Hermit (ไพ่ฤๅษี)",
+                general: "วันนี้ควรให้เวลากับตัวเองในการทบทวนความคิด พักผ่อนจากความวุ่นวาย แล้วคำตอบที่ตามหาจะปรากฏขึ้น",
+                work: "เหมาะกับการทำงานที่ต้องใช้สมาธิหรืองานเบื้องหลัง การเงินควรวางแผนให้รอบคอบ อย่าเพิ่งรีบลงทุน",
+                love: "ความรักอาจดูนิ่งๆ เรียบง่าย แต่ยังมั่นคง คนโสดยังรักอิสระและมีความสุขกับตัวเอง",
+                color: "สีมงคล: สีเทา, สีน้ำตาล",
+                number: "เลขนำโชค: 4, 9"
+            },
+            {
+                name: "💖 The Lovers (ไพ่คู่รัก)",
+                general: "เป็นวันที่ต้องใช้หัวใจและเหตุผลควบคู่กัน อาจมีทางเลือกเข้ามาให้ตัดสินใจ จงเลือกสิ่งที่ตรงกับใจที่สุด",
+                work: "การทำงานเป็นทีมหรือร่วมมือกับพาร์ทเนอร์จะประสบความสำเร็จดีมาก การเงินสมดุล",
+                love: "ความรักโดดเด่นมาก! มีโอกาสพัฒนาความสัมพันธ์หรือได้รับความรู้สึกดีๆ อย่างชัดเจน",
+                color: "สีมงคล: สีชมพู, สีแดงอ่อน",
+                number: "เลขนำโชค: 2, 6"
+            },
+            {
+                name: "🦁 Strength (ไพ่พลังใจ)",
+                general: "ความเข้มแข็งและความใจเย็นของคุณจะช่วยให้ผ่านทุกสถานการณ์ไปได้ อย่ากังวลกับปัญหาเล็กน้อย",
+                work: "งานอาจท้าทายแต่คุณรับมือได้อยู่หมัด ผู้ร่วมงานให้ความไว้วางใจ การเงินมั่นคงดี",
+                love: "ความเข้าใจและการให้อภัยจะทำให้ความสัมพันธ์แข็งแกร่งขึ้น",
+                color: "สีมงคล: สีส้ม, สีครีม",
+                number: "เลขนำโชค: 8, 11"
+            }
+        ];
+
+        function pickCard(index) {
+            const cards = document.querySelectorAll('.card');
+            
+            // ป้องกันการกดซ้ำ
+            if (cards[index].classList.contains('selected') || cards[index].classList.contains('disabled')) {
+                return;
+            }
+
+            // สุ่มคำทำนาย
+            const randomIndex = Math.floor(Math.random() * fortunes.length);
+            const fortune = fortunes[randomIndex];
+
+            // อัปเดตสถานะไพ่
+            cards.forEach((card, i) => {
+                if (i === index) {
+                    card.classList.add('selected');
+                    card.querySelector('.card-icon').textContent = '🔮';
+                    card.querySelector('.card-text').textContent = 'เปิดไพ่แล้ว!';
+                } else {
+                    card.classList.add('disabled');
+                }
+            });
+
+            // แสดงผลคำทำนาย
+            document.getElementById('res-name').textContent = fortune.name;
+            document.getElementById('res-general').textContent = fortune.general;
+            document.getElementById('res-work').textContent = fortune.work;
+            document.getElementById('res-love').textContent = fortune.love;
+            document.getElementById('res-color').textContent = fortune.color;
+            document.getElementById('res-number').textContent = fortune.number;
+
+            document.getElementById('result-box').style.display = 'block';
+            document.getElementById('reset-btn').style.display = 'inline-block';
+        }
+
+        function resetGame() {
+            const cards = document.querySelectorAll('.card');
+            const icons = ['🌙', '✨', '☀️'];
+            
+            cards.forEach((card, i) => {
+                card.classList.remove('selected', 'disabled');
+                card.querySelector('.card-icon').textContent = icons[i];
+                card.querySelector('.card-text').textContent = `ไพ่ใบที่ ${i + 1}`;
+            });
+
+            document.getElementById('result-box').style.display = 'none';
+            document.getElementById('reset-btn').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
